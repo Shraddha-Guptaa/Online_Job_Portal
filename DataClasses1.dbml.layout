@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="DataClasses1">
+  <DataContextMoniker Name="/DataClasses1DataContext" />
+  <nestedChildShapes>
+    <classShape Id="8651a6a1-1241-4057-8f6f-a7f86b71af3d" absoluteBounds="6.875, 0.5, 2, 4.0785139973958326">
+      <DataClassMoniker Name="/DataClasses1DataContext/Userdetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3ac4fa07-893a-4e71-894d-f9fa3f525b05" absoluteBounds="6.8900000000000006, 0.96, 1.9700000000000002, 3.518513997395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="882ec1eb-bd06-428e-bb37-e173cf972f5b" absoluteBounds="4.25, 1.375, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/DataClasses1DataContext/AppliedJob" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6c42eac8-482b-4f90-8ca2-46e44d2a9a43" absoluteBounds="4.265, 1.835, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(6.875 : 2.74120198567708); (6.25 : 2.74120198567708)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/Userdetail/Userdetail_AppliedJob" />
+      <nodes>
+        <classShapeMoniker Id="8651a6a1-1241-4057-8f6f-a7f86b71af3d" />
+        <classShapeMoniker Id="882ec1eb-bd06-428e-bb37-e173cf972f5b" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="704b3acf-6800-4e0f-8779-20e4d43d4622" absoluteBounds="0.5, 0.5, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DataClasses1DataContext/Employerdetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="66053402-f1e4-45f0-8282-6b565b0615e2" absoluteBounds="0.51499999999999968, 0.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2fd6c87a-e052-47ef-8db1-964358483ba9" absoluteBounds="2.5, 0.875, 2, 5.4246240234375">
+      <DataClassMoniker Name="/DataClasses1DataContext/emp_createjob" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f0585314-c07b-4bf7-9414-d0516c433c2c" absoluteBounds="2.515, 1.335, 1.9700000000000002, 4.8646240234375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.5 : 5.20351449739583); (5.3750005 : 5.20351449739583); (5.3750005 : 4.10740397135417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/emp_createjob/emp_createjob_AppliedJob" />
+      <nodes>
+        <classShapeMoniker Id="2fd6c87a-e052-47ef-8db1-964358483ba9" />
+        <classShapeMoniker Id="882ec1eb-bd06-428e-bb37-e173cf972f5b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.46875 : 3.0401025390625); (1.46875 : 4.66986378125); (2.5 : 4.66986378125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/Employerdetail/Employerdetail_emp_createjob" />
+      <nodes>
+        <classShapeMoniker Id="704b3acf-6800-4e0f-8779-20e4d43d4622" />
+        <classShapeMoniker Id="2fd6c87a-e052-47ef-8db1-964358483ba9" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="jobportal" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=DESKTOP-3JV8V2L\SQLEXPRESS;Initial Catalog=jobportal;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="jobportalConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Userdetail" Member="Userdetails">
+    <Type Name="Userdetail">
+      <Column Name="userid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="username" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="password" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="name" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="mobile" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="tenthgrd" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="twelgrd" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="graduationgrd" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="postgradgrd" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="experience" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Resume" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="country" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="state" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="project" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Summary" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="Userdetail_AppliedJob" Member="AppliedJobs" ThisKey="userid" OtherKey="userid" Type="AppliedJob" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AppliedJobs" Member="AppliedJobs">
+    <Type Name="AppliedJob">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="jobid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="userid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="fullname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="portfoliowebsite" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="coverletter" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="resume" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="isApplied" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="applicationdate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="Userdetail_AppliedJob" Member="Userdetail" ThisKey="userid" OtherKey="userid" Type="Userdetail" IsForeignKey="true" />
+      <Association Name="emp_createjob_AppliedJob" Member="emp_createjob" ThisKey="jobid" OtherKey="jobid" Type="emp_createjob" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Employerdetail" Member="Employerdetails">
+    <Type Name="Employerdetail">
+      <Column Name="employerid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="password" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="name" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="mobile" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="companyname" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="country" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="state" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Association Name="Employerdetail_emp_createjob" Member="emp_createjobs" ThisKey="employerid" OtherKey="employerid" Type="emp_createjob" />
+    </Type>
+  </Table>
+  <Table Name="dbo.emp_createjob" Member="emp_createjobs">
+    <Type Name="emp_createjob">
+      <Column Name="jobid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="JobTitle" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="JobLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="JobType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Vacancy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="currency" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="salary" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Lastdate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CompanyName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CompanyWebsite" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CompanyLogo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Requirement" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Qualification" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="comp_Address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Responsibility" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="CompanyDetails" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="JobDescription" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Todaydate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="IsApprove" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="employerid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Jobcategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ExperienceLevel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="emp_createjob_AppliedJob" Member="AppliedJobs" ThisKey="jobid" OtherKey="jobid" Type="AppliedJob" />
+      <Association Name="Employerdetail_emp_createjob" Member="Employerdetail" ThisKey="employerid" OtherKey="employerid" Type="Employerdetail" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
